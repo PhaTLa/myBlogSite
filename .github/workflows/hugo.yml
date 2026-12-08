@@ -1,33 +1,40 @@
-name: Deploy Hugo site to GitHub Pages
+name: Update blog posts
 
 on:
-  # push:
-  #   branches:
-  #     - main
-  # pull_request:
   workflow_dispatch:
   repository_dispatch:
     types: [update-posts-sha]
 
-jobs:
+permissions:
+  contents: write
 
-  update-sha:
+# One run at a time. Each run takes the newest posts, so skipping a queued run loses nothing.
+concurrency:
+  group: update-posts
+
+jobs:
+  update-posts:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          submodules: true
+          # The default is main as of the trigger, which is stale if this run had to queue.
+          ref: main
 
-      - name: Update posts commit SHA
+      # Cloudflare builds and deploys the site when this pushes to main.
+      - name: Update posts submodule
         run: |
-          echo "posts commit sha: ${{ github.event.client_payload.commit_sha }}" > posts_commit_sha.txt
-
-      - name: Commit and Push Changes
-        run: |
+          git -c submodule.content/myDir.branch=main submodule update --init --remote content/myDir
+          sha=$(git -C content/myDir rev-parse HEAD)
+          echo "posts commit sha: $sha" > posts_commit_sha.txt
+          git add content/myDir posts_commit_sha.txt
+          if git diff --cached --quiet; then
+            echo "Posts already at $sha"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add posts_commit_sha.txt
-          git commit -m "Update posts commit SHA to ${{ github.event.client_payload.commit_sha }}"
+          git commit -m "Update posts to $sha"
           git push
