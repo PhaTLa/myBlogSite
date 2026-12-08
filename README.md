@@ -19,7 +19,7 @@ This blog is powered by [Hugo](https://gohugo.io/) using the [LoveIt](https://gi
 
 ## Technical Stack
 
-- **Static Site Generator**: Hugo v0.120+
+- **Static Site Generator**: Hugo v0.171.2
 - **Theme**: LoveIt
 - **Hosting**: Cloudflare
 - **CI/CD**: GitHub Actions
