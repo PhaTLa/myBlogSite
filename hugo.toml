@@ -1,5 +1,5 @@
-baseURL = 'https://alexpham15010305.github.io/' # Update this with your actual domain
-languageCode = 'en-us'
+baseURL = 'https://blog.alexsite.work/'
+locale = 'en-US'
 title = 'Phạm Tùng Lâm - DevOps Engineer & Solution Architect'
 theme = 'LoveIt'
 
@@ -25,7 +25,7 @@ enableEmoji = true
     weight = 2
     identifier = "about"
     name = "About"
-    url = "/posts/about_me/"
+    url = "/about_me/"
     title = "About Phạm Tùng Lâm"
   [[menu.main]]
     weight = 3
@@ -42,7 +42,6 @@ enableEmoji = true
 
 [params]
   # Site info
-  version = "0.2.X"
   description = "DevOps Engineer & Solution Architect specializing in AWS, Kubernetes, CI/CD, and Infrastructure as Code"
   keywords = ["DevOps", "AWS", "Kubernetes", "Docker", "CI/CD", "Infrastructure as Code", "Terraform", "Ansible"]
   
@@ -73,8 +72,8 @@ enableEmoji = true
     noFavicon = false
     # modern SVG favicon to use in place of older style .ico
     svgFavicon = "/favicon.svg"
-    # Safari mask icon color
-    iconColor = "#5bbad5"
+    # Safari mask icon color (empty: the site has no safari-pinned-tab.svg)
+    iconColor = ""
     # Windows v8-10 tile color
     tileColor = "#da532c"
 
@@ -221,7 +220,9 @@ enableEmoji = true
     # social share links in post page
     [params.page.share]
       enable = true
-      Twitter = true
+      X = true
+      Threads = false
+      Diaspora = false
       Facebook = true
       Linkedin = true
       HackerNews = false
@@ -234,10 +235,8 @@ enableEmoji = true
       Weibo = false
       Myspace = false
       Blogger = false
-      Baidu = false
       Odnoklassniki = false
       Evernote = false
-      Skype = false
       Trello = false
       Mix = false
     
@@ -338,8 +337,6 @@ enableEmoji = true
     # Google Analytics
     [params.analytics.google]
       id = ""
-      # whether to anonymize IP
-      anonymizeIP = true
 
   # Cookie consent config
   [params.cookieconsent]
@@ -350,13 +347,6 @@ enableEmoji = true
     # CDN data file name, disabled by default
     # ["jsdelivr.yml"]
     data = ""
-
-  # Compatibility config
-  [params.compatibility]
-    # whether to use Polyfill.io to be compatible with older browsers
-    polyfill = false
-    # whether to use object-fit-images to be compatible with older browsers
-    objectFit = false
 
 # Markup related configuration in Hugo
 [markup]
@@ -394,46 +384,34 @@ enableEmoji = true
 
 # Permalinks config (https://gohugo.io/content-management/urls/#permalinks)
 [Permalinks]
-  # posts = ":year/:month/:filename"
-  posts = ":filename"
+  # posts = ":year/:month/:contentbasename"
+  posts = ":contentbasename"
 
 # Privacy config (https://gohugo.io/about/hugo-and-gdpr/)
 [privacy]
   # privacy of the Google Analytics (replaced by params.analytics.google)
   [privacy.googleAnalytics]
     # ...
-  [privacy.twitter]
+  [privacy.x]
     enableDNT = true
   [privacy.youtube]
     privacyEnhanced = true
 
-# Options to make output .md files
-[mediaTypes]
-  [mediaTypes."text/plain"]
-    suffixes = ["md"]
-
-# Options to make output .md files
-[outputFormats.MarkDown]
-  mediaType = "text/plain"
-  isPlainText = true
-  isHTML = false
-
 # Options to make hugo output files
 [outputs]
   home = ["HTML", "RSS", "JSON"]
-  page = ["HTML", "MarkDown"]
+  page = ["HTML", "markdown"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
-  taxonomyTerm = ["HTML"]
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     weight = 1
     contentDir = "content/myDir/en"
 
   [languages.vi]
-    languageName = "Tiếng Việt"
+    label = "Tiếng Việt"
     weight = 2
     contentDir = "content/myDir/vi"
 
